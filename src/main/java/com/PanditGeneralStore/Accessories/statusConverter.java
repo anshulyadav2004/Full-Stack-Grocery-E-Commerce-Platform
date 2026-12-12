@@ -1,4 +1,4 @@
-package com.PanditGeneralStore.Accessories;
+/*package com.PanditGeneralStore.Accessories;
 
 import jakarta.persistence.AttributeConverter;
 
@@ -18,4 +18,4 @@ public class statusConverter implements AttributeConverter<String,Boolean> {
         }
         return dbData ? "In stock":"Out of Stock";
     }
-}
+}*/

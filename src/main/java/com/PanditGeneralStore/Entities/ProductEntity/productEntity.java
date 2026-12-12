@@ -1,6 +1,6 @@
 package com.PanditGeneralStore.Entities.ProductEntity;
 
-import com.PanditGeneralStore.Accessories.statusConverter;
+
 import com.PanditGeneralStore.Entities.CategoryEntity.category;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -15,15 +15,17 @@ public class productEntity {
     private Long id;
 
     private String name;
-    @ManyToOne(fetch = FetchType.EAGER)
-    private category category;
+
+   private String categoryName;
     private String weight;
     private Double price;
     private Double originalPrice;
-    private String discount;
-    @Convert(converter = statusConverter.class)
-    private boolean inStock;
+
+
+    private int  stock ;
     private String description;
+
+
 
 
 

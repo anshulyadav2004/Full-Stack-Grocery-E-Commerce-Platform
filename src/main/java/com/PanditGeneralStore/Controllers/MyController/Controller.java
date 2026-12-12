@@ -2,15 +2,12 @@ package com.PanditGeneralStore.Controllers.MyController;
 
 
 import com.PanditGeneralStore.Entities.CategoryEntity.category;
-import com.PanditGeneralStore.Entities.ProductEntity.productEntity;
-import com.PanditGeneralStore.Repository.ProdcutRepo.productRepo;
 import com.PanditGeneralStore.Services.CategroyService.categoryService;
-import com.PanditGeneralStore.Services.productEntityService.productService;
+import com.PanditGeneralStore.Services.PoductService.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -20,7 +17,9 @@ public class Controller {
     @Autowired
     private  categoryService categoryService;
     @Autowired
-    private productService productService;
+    private ProductService productService;
+
+
     @GetMapping("index")
     public String index(Model model) {
 
@@ -30,20 +29,9 @@ public class Controller {
     }
 
     @GetMapping("/products")
-    public String product(@RequestParam(required = false) String category, Model model) {
-
-
-        System.out.println(category);
-        List<category> categories;
-          if(category == null){
-                categories = categoryService.getCategories();
-                model.addAttribute("categories", categories);
-          }else {
-              categories = categoryService.getBySlug(category);
-              model.addAttribute("categories", categories);
-          }
-
-
+    public String product( Model model) {
+        List<category> categories = categoryService.getCategories();
+        model.addAttribute("categories", categories);
         return "products";
     }
 

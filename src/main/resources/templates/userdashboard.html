@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandit General Store - User Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        amberBrand: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased bg-slate-50">
+
+<!-- Top Header Navigation -->
+<header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-4">
+
+            <!-- Brand Logo -->
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-800 text-amber-400 flex items-center justify-center font-black text-xl shadow-md">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <div>
+                    <span class="font-black text-lg md:text-xl text-brand-900 tracking-tight">Pandit <span class="text-amber-600">General Store</span></span>
+                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest -mt-1">Kirana & Retail Hub</span>
+                </div>
+            </a>
+
+            <!-- Storefront Links -->
+            <div class="hidden md:flex items-center gap-2">
+                <a href="/" class="px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-brand-800 rounded-lg hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-house mr-1"></i> Home
+                </a>
+                <a href="/products" class="px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-brand-800 rounded-lg hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-cubes mr-1"></i> Catalog
+                </a>
+                <a href="/cart" class="px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-brand-800 rounded-lg hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-basket-shopping mr-1"></i> My Basket
+                </a>
+            </div>
+
+            <!-- Right Profile -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex flex-col text-right">
+                    <span class="text-xs font-bold text-slate-800">Anshul Kumar</span>
+                    <span class="text-[10px] text-slate-500 font-medium">Customer (Gold Member)</span>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-emerald-100 border-2 border-brand-600 flex items-center justify-center text-brand-800 font-extrabold shadow-sm">
+                    AK
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- Global Toast / Alert Banner -->
+<div id="toastMessage" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700 animate-bounce">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toastText" class="text-xs font-medium">Notification message</span>
+</div>
+
+<!-- MAIN CONTAINER: CUSTOMER DASHBOARD -->
+<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+
+    <!-- Welcome Header Card -->
+    <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-emerald-700 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
+            <i class="fa-solid fa-wheat-awn"></i>
+        </div>
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-medium text-emerald-200">
+                    <i class="fa-solid fa-sun text-amber-400"></i>
+                    <span>Namaste & Welcome Back!</span>
+                </div>
+                <h1 class="text-2xl md:text-4xl font-black tracking-tight">Namaste, Anshul Kumar!</h1>
+                <p class="text-emerald-100 text-xs md:text-sm max-w-xl">Track your active Kirana order, manage delivery addresses, and check your Pandit Savings Wallet points for your next purchase.</p>
+            </div>
+
+            <!-- Wallet & Points Summary Box -->
+            <div class="bg-white/10 border border-white/20 backdrop-blur-md p-4 rounded-2xl flex items-center gap-4 w-full md:w-auto">
+                <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl font-bold shadow-md">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+                <div>
+                    <span class="block text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Pandit Wallet Balance</span>
+                    <span class="text-2xl font-black text-white">₹ 340 <span class="text-xs text-amber-300 font-semibold">(170 Points)</span></span>
+                </div>
+                <button onclick="showToast('Wallet balance will be applied automatically on your next checkout!')" class="ml-auto md:ml-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-2 rounded-lg transition shadow">
+                    Redeem
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Order Tracker Component -->
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 gap-2">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-1 rounded-full uppercase">Active Order</span>
+                    <h2 class="text-lg font-bold text-slate-900">Order #PGS-8942</h2>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">Placed Today at 10:30 AM • 4 Items • Total: <strong class="text-slate-800">₹ 845</strong> (Cash on Delivery)</p>
+            </div>
+            <button onclick="openOrderDetailModal('PGS-8942')" class="text-xs font-bold text-brand-700 hover:text-brand-800 border border-brand-200 hover:bg-brand-50 px-4 py-2 rounded-xl transition">
+                View Item List <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+            </button>
+        </div>
+
+        <!-- Visual Tracker Stepper -->
+        <div class="pt-2">
+            <div class="grid grid-cols-4 relative">
+                <div class="absolute top-5 left-0 right-0 h-1 bg-slate-200 -z-0 mx-8"></div>
+                <div class="absolute top-5 left-0 w-2/3 h-1 bg-brand-600 -z-0 mx-8 transition-all duration-500"></div>
+
+                <!-- Step 1: Placed -->
+                <div class="flex flex-col items-center text-center space-y-2 relative z-10">
+                    <div class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-md ring-4 ring-white">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-900">Order Placed</span>
+                    <span class="text-[10px] text-slate-400">10:30 AM</span>
+                </div>
+
+                <!-- Step 2: Packed -->
+                <div class="flex flex-col items-center text-center space-y-2 relative z-10">
+                    <div class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-md ring-4 ring-white">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-900">Packed at Store</span>
+                    <span class="text-[10px] text-slate-400">11:15 AM</span>
+                </div>
+
+                <!-- Step 3: Out for Delivery -->
+                <div class="flex flex-col items-center text-center space-y-2 relative z-10">
+                    <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm shadow-md ring-4 ring-white animate-pulse">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-amber-600">Out for Delivery</span>
+                    <span class="text-[10px] text-slate-500 font-semibold">Rider assigned</span>
+                </div>
+
+                <!-- Step 4: Delivered -->
+                <div class="flex flex-col items-center text-center space-y-2 relative z-10">
+                    <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm ring-4 ring-white">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400">Delivered</span>
+                    <span class="text-[10px] text-slate-400">Est. 12:30 PM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rider Quick Info -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-user-ninja"></i>
+                </div>
+                <div>
+                    <span class="block text-xs font-bold text-slate-800">Rider: Ramesh Kumar</span>
+                    <span class="text-[11px] text-slate-500">Delivering via Store Local Express Scooter</span>
+                </div>
+            </div>
+            <a href="tel:+919876543210" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition shadow-sm">
+                <i class="fa-solid fa-phone"></i> Call Delivery Partner
+            </a>
+        </div>
+    </div>
+
+    <!-- Two-Column Section: History & Saved Addresses -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Left: Recent Order History (2 cols) -->
+        <div class="lg:col-span-2 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">Order History</h2>
+                    <p class="text-xs text-slate-500">Your past grocery purchases from Pandit General Store</p>
+                </div>
+                <span class="text-xs font-bold text-slate-400">Showing last 4 orders</span>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+                    <tr>
+                        <th class="py-3 px-3">Order ID</th>
+                        <th class="py-3 px-3">Date</th>
+                        <th class="py-3 px-3">Items</th>
+                        <th class="py-3 px-3">Amount</th>
+                        <th class="py-3 px-3">Status</th>
+                        <th class="py-3 px-3 text-right">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
+                    <tr>
+                        <td class="py-3 px-3 font-bold text-brand-800">#PGS-8891</td>
+                        <td class="py-3 px-3">28 Sep 2026</td>
+                        <td class="py-3 px-3">Fortune Mustard Oil 5L, Aashirvaad Atta 10kg</td>
+                        <td class="py-3 px-3 font-bold">₹ 1,240</td>
+                        <td class="py-3 px-3"><span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Delivered</span></td>
+                        <td class="py-3 px-3 text-right">
+                            <button onclick="reorderItems('PGS-8891')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg text-[11px] font-bold transition">Reorder</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 px-3 font-bold text-brand-800">#PGS-8740</td>
+                        <td class="py-3 px-3">15 Sep 2026</td>
+                        <td class="py-3 px-3">Amul Butter 500g, MDH Garam Masala, Tata Salt</td>
+                        <td class="py-3 px-3 font-bold">₹ 485</td>
+                        <td class="py-3 px-3"><span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Delivered</span></td>
+                        <td class="py-3 px-3 text-right">
+                            <button onclick="reorderItems('PGS-8740')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg text-[11px] font-bold transition">Reorder</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 px-3 font-bold text-brand-800">#PGS-8622</td>
+                        <td class="py-3 px-3">02 Sep 2026</td>
+                        <td class="py-3 px-3">Surf Excel Easy Wash 1kg, Good Knight Refill</td>
+                        <td class="py-3 px-3 font-bold">₹ 310</td>
+                        <td class="py-3 px-3"><span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Delivered</span></td>
+                        <td class="py-3 px-3 text-right">
+                            <button onclick="reorderItems('PGS-8622')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg text-[11px] font-bold transition">Reorder</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 px-3 font-bold text-brand-800">#PGS-8501</td>
+                        <td class="py-3 px-3">20 Aug 2026</td>
+                        <td class="py-3 px-3">Basmati Rice 5kg, Tur Dal 2kg</td>
+                        <td class="py-3 px-3 font-bold">₹ 890</td>
+                        <td class="py-3 px-3"><span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Delivered</span></td>
+                        <td class="py-3 px-3 text-right">
+                            <button onclick="reorderItems('PGS-8501')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg text-[11px] font-bold transition">Reorder</button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right: Delivery Address & Preferences (1 col) -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-6 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-slate-900">Saved Address</h2>
+                    <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Primary Home</span>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-2">
+                    <p class="font-extrabold text-slate-800 text-sm">Anshul Kumar</p>
+                    <p class="text-slate-600 leading-relaxed">House No. 104, Near Shiv Mandir Lane, Main Market Area, Sikandra Rao, Hathras, UP - 204215</p>
+                    <p class="text-slate-500 font-semibold"><i class="fa-solid fa-phone text-emerald-600 mr-1"></i> +91 98765 43210</p>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-700">Preferred Delivery Slot</label>
+                    <select class="w-full text-xs border border-slate-300 rounded-xl p-2.5 bg-white font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <option>Morning (08:00 AM - 11:00 AM)</option>
+                        <option selected>Afternoon (12:00 PM - 03:00 PM)</option>
+                        <option>Evening (05:00 PM - 08:00 PM)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button onclick="showToast('Address updated successfully!')" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-3 rounded-xl transition shadow-sm">
+                <i class="fa-solid fa-pen-to-square mr-1"></i> Update Address & Time Slot
+            </button>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- ORDER DETAIL MODAL -->
+<div id="orderDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl border border-slate-100">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-extrabold text-lg text-slate-900">Order Items Details (<span id="modalOrderId">#PGS-8942</span>)</h3>
+            <button onclick="closeModal('orderDetailModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="space-y-3 max-h-60 overflow-y-auto pr-1" id="modalItemsList"></div>
+
+        <div class="bg-slate-50 p-4 rounded-2xl text-xs space-y-1.5 border border-slate-200/80">
+            <div class="flex justify-between"><span>Subtotal:</span><span id="modalSubtotal" class="font-bold">₹ 959</span></div>
+            <div class="flex justify-between"><span>Delivery Charges:</span><span class="text-emerald-700 font-bold">FREE</span></div>
+            <div class="flex justify-between text-sm font-black border-t border-slate-200 pt-2 text-slate-900">
+                <span>Total Paid/COD:</span><span id="modalTotal" class="text-brand-800">₹ 959</span>
+            </div>
+        </div>
+
+        <button onclick="closeModal('orderDetailModal')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 text-xs rounded-xl transition">
+            Close Window
+        </button>
+    </div>
+</div>
+
+<script>
+    function showToast(msg) {
+        const toast = document.getElementById('toastMessage');
+        document.getElementById('toastText').innerText = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+            toast.classList.add('hidden');
+        }, 3000);
+    }
+
+    function openOrderDetailModal(orderId) {
+        document.getElementById('modalOrderId').innerText = '#' + orderId;
+        const list = document.getElementById('modalItemsList');
+        list.innerHTML = `
+                <div class="flex items-center justify-between py-2 border-b text-xs">
+                    <div>
+                        <span class="font-bold text-slate-800 block">Aashirvaad Shuddh Chak

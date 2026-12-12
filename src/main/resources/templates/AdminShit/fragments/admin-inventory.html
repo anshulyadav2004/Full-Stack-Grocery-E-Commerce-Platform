@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="adminInventory" class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Grocery Inventory & Pricing Master</h2>
+            <p class="text-xs text-slate-500">Edit stock quantities, update MRP vs Sale Price, and add new inventory</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+
+            <button onclick="openAddProductModal()"
+                    class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i>
+                Add New Stock Item
+            </button>
+
+            <button type="button"
+                    onclick="openManageCategoriesModal()"
+                    class="bg-slate-800 hover:bg-slate-900 text-white
+               px-4 py-2 rounded-lg text-sm font-semibold
+               flex items-center gap-2">
+                <i class="fas fa-folder-open"></i>
+                Manage Categories
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Inventory Table -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+            <tr>
+                <th class="py-3 px-3">Item Name & Category</th>
+                <th class="py-3 px-3">Pack Weight</th>
+                <th class="py-3 px-3">MRP (₹)</th>
+                <th class="py-3 px-3">Sale Price (₹)</th>
+                <th class="py-3 px-3">In Stock</th>
+                <th class="py-3 px-3">Stock Status</th>
+                <th class="py-3 px-3 text-right">Actions</th>
+            </tr>
+            </thead>
+            <tbody id="inventoryTableBody"
+                   class="divide-y divide-slate-100 text-slate-700 font-medium">
+            <!-- Dynamic Thymeleaf Loop -->
+            <tr th:each="prod : ${inventoryList}">
+                <td class="py-3 px-3">
+                    <span class="font-bold text-slate-900 block" th:text="${prod.name}">Product Name</span>
+                    <span class="text-[10px] text-slate-400 uppercase tracking-wide font-semibold" th:text="${prod.categoryName}">Category</span>
+                </td>
+                <td class="py-3 px-3 text-slate-600" th:text="${prod.weight}">1 kg</td>
+                <td class="py-3 px-3 line-through text-slate-400" th:text="'₹ ' + ${prod.originalPrice}">₹ 100</td>
+                <td class="py-3 px-3 font-bold text-emerald-700" th:text="'₹ ' + ${prod.price}">₹ 90</td>
+                <td class="py-3 px-3">
+                    <form th:action="@{/admin/inventory/updateStock}" method="post" class="update-stock-form inline-flex items-center gap-1">
+                        <input type="hidden" name="productId" th:value="${prod.id}">
+                        <input type="number" name="stockQty" th:value="${prod.stock}" class="w-16 border border-slate-300 rounded-lg p-1 text-center font-bold text-xs focus:ring-2 focus:ring-brand-500">
+                        <button type="submit" class="bg-slate-100 hover:bg-brand-100 text-brand-800 px-2 py-1 rounded-lg text-[10px] font-bold">Save</button>
+                    </form>
+                </td>
+                <td class="py-3 px-3 stock-status">
+                        <span th:if="${prod.stock <= 5}" class="bg-rose-100 text-rose-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i>Low (<span th:text="${prod.stock}">2</span>)
+                        </span>
+                    <span th:unless="${prod.stock <= 5}" class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                            Sufficient
+                        </span>
+                </td>
+                <td class="py-3 px-3 text-right">
+                    <form th:action="@{/admin/inventory/deleteProduct/{id}(id=${prod.id})}" method="post"  class="delete-product-form" onsubmit="return confirm('Remove this item?')">
+                        <button type="submit" class="text-rose-600 hover:text-rose-800 p-1 rounded transition">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+            <!-- Fallback Empty State -->
+            <tr id="emptyInventoryMessage"
+                th:if="${#lists.isEmpty(inventoryList)}">
+                <td colspan="7" class="py-8 text-center text-slate-400 font-semibold">
+                    No products in inventory yet. Click "Add New Stock Item" to begin.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

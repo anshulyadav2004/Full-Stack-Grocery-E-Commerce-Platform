@@ -68,10 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
 // ============================================================
 
 function goCategory(category) {
-    function goCategory(category) {
-
-        alert(category);
-
+    if (category === "all") {
+        window.location.href = "/products";
+    } else {
+        window.location.href = "/products?category=" + encodeURIComponent(category);
     }
 }
 

@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface productRepo extends JpaRepository<productEntity,Long> {
     List<productEntity> findAll();
+
 }
